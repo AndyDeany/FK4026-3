@@ -86,5 +86,3 @@ if __name__ == "__main__":
     # => GM(R-r)² - Gmr² = ω²r³(R-r)²
     # => GMR² - 2GMRr + GMr² - Gmr² = ω²r³R² - 2ω²r⁴R + ω²r⁵
     # => ω²r⁵ - 2ω²Rr⁴ + ω²R²r³ + G(m-M)r² + 2GMRr - GMR² = 0
-
-

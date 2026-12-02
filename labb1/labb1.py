@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def lu(A: np.array):
+def lu(A: np.ndarray):
     """Return an LU decomposition of A."""
     if not A.shape[0] == A.shape[1]:
         raise ValueError("`A` must be a square a matrix.")
@@ -37,13 +37,41 @@ def lu(A: np.array):
     return L, U
 
 
+def solve(A: np.ndarray, v: np.ndarray):
+    """Solve Ax=v using LU decomposition."""
+    L, U = lu(A)    # Now the problem is LUx=v
+    n = A.shape[0]
+
+    # Solve Ly=v:
+    y = np.empty(n, float)
+    for i in range(n):
+        y[i] = v[i]
+        for j in range(i):
+            y[i] -= L[i, j] * y[j]
+        y[i] /= L[i, i]
+
+    # Solve Ux=y <=> LUx=Ly <=> Ax=v:
+    x = np.empty(n, float)
+    for i in range(n-1, -1, -1):
+        x[i] = y[i]
+        for j in range(i+1, n):
+            x[i] -= U[i, j] * x[j]
+
+    return x
+
+
 if __name__ == "__main__":
-    M = np.array([[2, 1, 4, 1],
-               [3, 4, -1, -1],
-               [1, -4, 1, 5],
-               [2, -2, 1, 3]], float)
+    # Uppgift 1
+    A = np.array([[2, 1, 4, 1],
+                  [3, 4, -1, -1],
+                  [1, -4, 1, 5],
+                  [2, -2, 1, 3]], float)
     v = np.array([-4, 3, 9, 7], float)
-    L, U = lu(M)
+    L, U = lu(A)
     print(L)
     print(U)
     print(L @ U)
+    print(solve(A, v))
+    print(np.linalg.solve(A, v))
+
+

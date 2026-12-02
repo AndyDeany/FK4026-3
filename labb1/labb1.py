@@ -1,36 +1,27 @@
 import numpy as np
 
 
-def lu_decompose(A: np.array, y: np.array):
-    """Return the solutions x to Ax=y."""
-    U = A.copy()
-    y = y.copy()
-    n = len(y)
+def lu_decompose(A: np.array):
+    """Return an LU decomposition of A."""
+    if not A.shape[0] == A.shape[1]:
+        raise ValueError("`A` must be a square a matrix.")
 
+    n = A.shape[0]
+    U = A.copy()
     L = np.zeros((n, n), float)
 
     # Gaussian elimination
     for m in range(n):
-
         # Divide by the diagonal element
         div = U[m, m]
-        L[m, m] = div
         U[m, :] /= div
-        y[m] /= div
+        L[m, m] = div
 
         # Now subtract from the lower rows
         for i in range(m+1, n):
             mult = U[i, m]
-            L[i, m] = mult
             U[i, :] -= mult * U[m, :]
-            y[i] -= mult * y[m]
-
-    # Backsubstitution
-    x = np.empty(n, float)
-    for m in range(n-1, -1, -1):
-        x[m] = y[m]
-        for i in range(m+1, n):
-            x[m] -= U[m, i] * x[i]
+            L[i, m] = mult
 
     return L, U
 
@@ -41,7 +32,7 @@ if __name__ == "__main__":
                [1, -4, 1, 5],
                [2, -2, 1, 3]], float)
     v = np.array([-4, 3, 9, 7], float)
-    L, U = lu_decompose(M, v)
+    L, U = lu_decompose(M)
     print(L)
     print(U)
     print(L @ U)

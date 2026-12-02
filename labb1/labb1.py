@@ -60,6 +60,13 @@ def solve(A: np.ndarray, v: np.ndarray):
     return x
 
 
+G = 6.674e-11
+M = 5.974e24
+m = 7348e22
+R = 3.844e8
+omega = 2.662e-6
+
+
 if __name__ == "__main__":
     # Uppgift 1
     A = np.array([[2, 1, 4, 1],
@@ -73,5 +80,11 @@ if __name__ == "__main__":
     print(L @ U)
     print(solve(A, v))
     print(np.linalg.solve(A, v))
+
+    # Uppgift 2
+    # GM/r² - Gm/(R-r)² = ω²r
+    # => GM(R-r)² - Gmr² = ω²r³(R-r)²
+    # => GMR² - 2GMRr + GMr² - Gmr² = ω²r³R² - 2ω²r⁴R + ω²r⁵
+    # => ω²r⁵ - 2ω²Rr⁴ + ω²R²r³ + G(m-M)r² + 2GMRr - GMR² = 0
 
 

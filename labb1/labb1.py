@@ -66,6 +66,26 @@ m = 7348e22
 R = 3.844e8
 omega = 2.662e-6
 
+# GM/r² - Gm/(R-r)² = ω²r
+# => GM(R-r)² - Gmr² = ω²r³(R-r)²
+# => GMR² - 2GMRr + GMr² - Gmr² = ω²r³R² - 2ω²r⁴R + ω²r⁵
+# => ω²r⁵ - 2ω²Rr⁴ + ω²R²r³ + G(m-M)r² + 2GMRr - GMR² = 0
+
+a0 = -G * M * R ** 2
+a1 = 2 * G * M * R
+a2 = G * (M - m)
+a3 = omega ** 2 * R ** 2
+a4 = -2 * omega ** 2 * R
+a5 = omega ** 2
+
+
+def f(r: float) -> float:
+    return a5*r**5 + a4*r**4 + a3*r**3 + a2*r**2 + a1*r + a0
+
+
+def f_prime(r: float) -> float:
+    return 5*a5*r**4 + 4*a4*r**3 + 3*a3*r**2 + 2*a2*r + a1
+
 
 if __name__ == "__main__":
     # Uppgift 1
@@ -82,7 +102,3 @@ if __name__ == "__main__":
     print(np.linalg.solve(A, v))
 
     # Uppgift 2
-    # GM/r² - Gm/(R-r)² = ω²r
-    # => GM(R-r)² - Gmr² = ω²r³(R-r)²
-    # => GMR² - 2GMRr + GMr² - Gmr² = ω²r³R² - 2ω²r⁴R + ω²r⁵
-    # => ω²r⁵ - 2ω²Rr⁴ + ω²R²r³ + G(m-M)r² + 2GMRr - GMR² = 0

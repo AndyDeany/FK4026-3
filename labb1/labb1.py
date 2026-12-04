@@ -60,11 +60,11 @@ def solve(A: np.ndarray, v: np.ndarray):
     return x
 
 
-G = 6.674e-11
-M = 5.974e24
-m = 7348e22
-R = 3.844e8
-omega = 2.662e-6
+G = 6.674e-11       # Gravitational constant
+M = 5.974e24        # Mass of the Earth
+m = 7.348e22        # Mass of the Moon
+R = 3.844e8         # Lunar orbital radius
+omega = 2.662e-6    # Lunar orbital angular velocity
 
 # GM/r² - Gm/(R-r)² = ω²r
 # => GM(R-r)² - Gmr² = ω²r³(R-r)²
@@ -73,7 +73,7 @@ omega = 2.662e-6
 
 a0 = -G * M * R ** 2
 a1 = 2 * G * M * R
-a2 = G * (M - m)
+a2 = G * (m - M)
 a3 = omega ** 2 * R ** 2
 a4 = -2 * omega ** 2 * R
 a5 = omega ** 2
@@ -85,6 +85,16 @@ def f(r: float) -> float:
 
 def f_prime(r: float) -> float:
     return 5*a5*r**4 + 4*a4*r**3 + 3*a3*r**2 + 2*a2*r + a1
+
+
+def newton_raphson(f, f_prime, x0, tolerance=1e-6, max_iter=500):
+    x = x0
+    for _ in range(max_iter):
+        h = - f(x) / f_prime(x)
+        x += h
+        if abs(h) < tolerance:
+            return x
+    raise RuntimeError("Did not converge.")
 
 
 if __name__ == "__main__":
@@ -102,3 +112,8 @@ if __name__ == "__main__":
     print(np.linalg.solve(A, v))
 
     # Uppgift 2
+    start_guess = 1e7   # Somewhere between the Earth and the Moon
+    root = newton_raphson(f, f_prime, start_guess)
+    print(f"Root lies between the Earth and the Moon (as L1 should): {0 < root < R}")
+    assert 0 < root < R
+    print(f"L1: {root:_.0f} m = {(root/10**3):_.0f} km.")

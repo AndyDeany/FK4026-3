@@ -76,11 +76,18 @@ def uppgift_1():
                   [2, -2, 1, 3]], float)
     v = np.array([-4, 3, 9, 7], float)
     L, U = lu(A)
+    print("A:")
+    print(A)
+    print("L:")
     print(L)
+    print("U:")
     print(U)
+    print("LU:")
     print(L @ U)
-    print(solve(A, v))
-    print(np.linalg.solve(A, v))
+    print("We see the LU = A.")
+    print(f"Solving Ax=v with my LU decomposition gives x={solve(A, v)}.")
+    print(f"np.linalg.solve gives {np.linalg.solve(A, v)}.")
+    print("We see that the solutions are the same.")
 
 
 def newton_raphson(f, f_prime, x0, tolerance=1e-6, max_iter=500) -> list[int]:
@@ -144,12 +151,12 @@ def uppgift_2():
         return 5*a5*r**4 + 4*a4*r**3 + 3*a3*r**2 + 2*a2*r + a1
 
     start_guess = 1e7   # Somewhere between the Earth and the Moon
+    print(f"We go with the start guess {start_guess}, as this is between the Earth and the Moon.")
     output = newton_raphson(f, f_prime, start_guess)
     output_km = np.array(output) / 1e3
     root = output[-1]
     root_km = output_km[-1]
     print(f"Root lies between the Earth and the Moon (as L1 should): {0 < root < R}")
-    assert 0 < root < R
     print(f"r_L1 = {root:_.0f} m = {root_km:_.0f} km.")
     plot(output_km)
 

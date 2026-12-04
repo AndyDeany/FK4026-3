@@ -136,3 +136,6 @@ if __name__ == "__main__":
     plt.grid(alpha=0.3)
     plt.legend()
     plt.show()
+
+    print(f"f(r_L1) = f({root:.0f}) = {f(root)}")
+    print("So we see that r_L1 solves f(r) = 0.")

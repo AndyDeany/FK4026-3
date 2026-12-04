@@ -1,4 +1,9 @@
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
+
+
+plt.style.use("dark_background")
 
 
 def lu(A: np.ndarray):
@@ -88,10 +93,10 @@ def f_prime(r: float) -> float:
 
 
 def newton_raphson(f, f_prime, x0, tolerance=1e-6, max_iter=500):
-    x = x0
+    x = [x0]
     for _ in range(max_iter):
-        h = - f(x) / f_prime(x)
-        x += h
+        h = - f(x[-1]) / f_prime(x[-1])
+        x.append(x[-1] + h)
         if abs(h) < tolerance:
             return x
     raise RuntimeError("Did not converge.")
@@ -113,7 +118,21 @@ if __name__ == "__main__":
 
     # Uppgift 2
     start_guess = 1e7   # Somewhere between the Earth and the Moon
-    root = newton_raphson(f, f_prime, start_guess)
+    output = newton_raphson(f, f_prime, start_guess)
+    output_km = np.array(output) / 10**3
+    root = output[-1]
+    root_km = output_km[-1]
     print(f"Root lies between the Earth and the Moon (as L1 should): {0 < root < R}")
     assert 0 < root < R
-    print(f"L1: {root:_.0f} m = {(root/10**3):_.0f} km.")
+    print(f"r_L1 = {root:_.0f} m = {root_km:_.0f} km.")
+
+    ax = plt.subplots(figsize=(8, 5))[1]
+    ax.plot(output_km, marker="o", color="tab:green")
+    ax.axhline(root_km, color="tab:red", linestyle="--", linewidth=1, label=f"L1 = {root_km:_.0f} km")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    plt.xlabel("Iteration")
+    plt.ylabel("r (km)")
+    plt.title("Radius r against iterations of Newton-Raphson method")
+    plt.grid(alpha=0.3)
+    plt.legend()
+    plt.show()

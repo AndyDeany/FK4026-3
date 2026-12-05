@@ -47,25 +47,34 @@ def lu(A: np.ndarray):
 
 def solve(A: np.ndarray, v: np.ndarray):
     """Solve Ax=v using LU decomposition."""
-    L, U = lu(A)    # Now the problem is LUx=v
-    n = A.shape[0]
+    L, U = lu(A)                            # Now the problem is LUx=v
+    y = solve_lower_triangular(L, v)        # Solve Ly=v
+    return solve_upper_triangular(U, y)     # Solve Ux=y <=> LUx=Ly <=> Ax=v
 
-    # Solve Ly=v:
-    y = np.empty(n, float)
+
+def solve_lower_triangular(L: np.ndarray, b: np.ndarray):
+    """Solve Lx=b for x, where L is a lower triangular matrix."""
+    n = L.shape[0]
+    x = np.empty(n, float)
     for i in range(n):
-        y[i] = v[i]
+        x[i] = b[i]
         for j in range(i):
-            y[i] -= L[i, j] * y[j]
-        y[i] /= L[i, i]
+            x[i] -= L[i, j] * x[j]
+        x[i] /= L[i, i]
+    return x
 
-    # Solve Ux=y <=> LUx=Ly <=> Ax=v:
+
+def solve_upper_triangular(U: np.ndarray, b: np.ndarray):
+    """Solve Ux=b for x, where U is an upper triangular matrix."""
+    n = U.shape[0]
     x = np.empty(n, float)
     for i in range(n-1, -1, -1):
-        x[i] = y[i]
+        x[i] = b[i]
         for j in range(i+1, n):
             x[i] -= U[i, j] * x[j]
-
+        x[i] /= U[i, i]
     return x
+
 
 
 def uppgift_1():

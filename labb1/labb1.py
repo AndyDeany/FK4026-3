@@ -65,7 +65,6 @@ def solve_upper_triangular(U: np.ndarray, b: np.ndarray):
     return x
 
 
-
 def uppgift_1():
     """Run the code for the solutions to Uppgift 2."""
     A = np.array([[2, 1, 4, 1],

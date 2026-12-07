@@ -9,18 +9,18 @@ plt.style.use("dark_background")
 def lu(A: np.ndarray):
     """Return an LU decomposition of A.
 
-    Does not work if A has any 0 entries on its main diagonal.
+    Only works on invertible matrices that have a simple LU decomposition i.e. A = LU.
     """
     if not A.shape[0] == A.shape[1]:
-        raise ValueError("`A` must be a square a matrix.")
+        raise ValueError("`A` must be a square matrix.")
 
     n = A.shape[0]
     U = A.copy()
     L = np.zeros((n, n), float)
 
     for m in range(n):
-        if A[m, m] == 0:
-            raise ValueError("The matrix A cannot have any zeroes on its main diagonal.")
+        if U[m, m] == 0:
+            raise ValueError("`A` cannot be written in the form A = LU, or is uninvertible.")
 
         pivot = U[m, m]
         U[m, :] /= pivot    # Divide by the pivot element

@@ -118,27 +118,26 @@ def plot(output):
     plt.show()
 
 
-G = 6.674e-11       # Gravitational constant
-M = 5.974e24        # Mass of the Earth
-m = 7.348e22        # Mass of the Moon
-R = 3.844e8         # Lunar orbital radius
-omega = 2.662e-6    # Lunar orbital angular velocity
-
-# GM/r² - Gm/(R-r)² = ω²r
-# => GM(R-r)² - Gmr² = ω²r³(R-r)²
-# => GMR² - 2GMRr + GMr² - Gmr² = ω²r³R² - 2ω²r⁴R + ω²r⁵
-# => f(r) := ω²r⁵ - 2ω²Rr⁴ + ω²R²r³ + G(m-M)r² + 2GMRr - GMR² = 0
-
-a0 = -G * M * R ** 2
-a1 = 2 * G * M * R
-a2 = G * (m - M)
-a3 = omega ** 2 * R ** 2
-a4 = -2 * omega ** 2 * R
-a5 = omega ** 2
-
-
 def uppgift_2():
     """Run the code for the solutions to Uppgift 2."""
+    G = 6.674e-11  # Gravitational constant
+    M = 5.974e24  # Mass of the Earth
+    m = 7.348e22  # Mass of the Moon
+    R = 3.844e8  # Lunar orbital radius
+    omega = 2.662e-6  # Lunar orbital angular velocity
+
+    # GM/r² - Gm/(R-r)² = ω²r
+    # => GM(R-r)² - Gmr² = ω²r³(R-r)²
+    # => GMR² - 2GMRr + GMr² - Gmr² = ω²r³R² - 2ω²r⁴R + ω²r⁵
+    # => f(r) := ω²r⁵ - 2ω²Rr⁴ + ω²R²r³ + G(m-M)r² + 2GMRr - GMR² = 0
+
+    a0 = -G * M * R ** 2
+    a1 = 2 * G * M * R
+    a2 = G * (m - M)
+    a3 = omega ** 2 * R ** 2
+    a4 = -2 * omega ** 2 * R
+    a5 = omega ** 2
+
     def f(r: float) -> float:
         """f such that f(r) = 0 is the Earth-Moon Lagrange equation."""
         return a5*r**5 + a4*r**4 + a3*r**3 + a2*r**2 + a1*r + a0

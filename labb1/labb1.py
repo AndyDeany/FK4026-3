@@ -67,6 +67,7 @@ def solve_upper_triangular(U: np.ndarray, b: np.ndarray):
 
 def uppgift_1():
     """Run the code for the solutions to Uppgift 2."""
+    print("Uppgift 1:\n")
     A = np.array([[2, 1, 4, 1],
                   [3, 4, -1, -1],
                   [1, -4, 1, 5],
@@ -120,6 +121,7 @@ def plot(output):
 
 def uppgift_2():
     """Run the code for the solutions to Uppgift 2."""
+    print("\n\nUppgift 2:\n")
     G = 6.674e-11  # Gravitational constant
     M = 5.974e24  # Mass of the Earth
     m = 7.348e22  # Mass of the Moon

@@ -1,7 +1,4 @@
-from math import exp, sqrt, sin
-
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MaxNLocator
 import numpy as np
 from scipy.optimize import minimize
 
@@ -10,8 +7,6 @@ plt.style.use("dark_background")
 
 
 PHI = (1 + np.sqrt(5)) / 2     # Golden ratio
-
-
 
 
 def golden_ratio_minimum_search(f, a: float, b: float, accuracy: float = 1e-6) -> float:
@@ -67,7 +62,7 @@ def uppgift1():
     sp_min2 = minimize(f, 1.7).x[0]
     print(f"[Scipy gives x={sp_min2:6f}, f({sp_min2:6f})={f(sp_min2):.6f}]")
 
-    print("My function and scipy seem to agree!")
+    print("\nMy function and scipy seem to agree!")
 
 
 def uppgift2():
@@ -76,7 +71,6 @@ def uppgift2():
     t = np.array([0.25, 0.75, 1.25, 1.75, 2.25, 2.75])
     f = np.array([50, 33, 31, 14, 20, 13])
     n = np.log(f)
-
     # n(t) = log(f)
     # => ∂n/∂f = 1/f
     # => σ²_n = |∂n/∂f|² * σ²_f
@@ -84,23 +78,26 @@ def uppgift2():
     # => σ_n = (1/f) * sqrt(f) = 1/sqrt(f)      (nb: f>=0 => |1/f| = 1/f)
     sigma_n = 1 / np.sqrt(f)
 
+    print("1)")
     for i in range(len(t)):
         print(f"t = {t[i]} s, n = {n[i]:.4f}, σ_n = {sigma_n[i]:.4f}")
 
     A = np.array([[1]*len(t), t], dtype=float).T
-    print("\nA: (row A_i = [1, t_i])")
+    print("\n2) A: (row A_i = [1, t_i])")
     print(A)
-    # Nu har vi att Ac = ns
-    c = np.linalg.inv(A.T @ A) @ A.T @ n
-    print(f"Using Ac = n we get c = {c} with MKM.")
-    l = -c[1]
 
-    print(f"Condition number κ(AᵀA) = {np.linalg.cond(A.T @ A):.4f}")
+    c = np.linalg.inv(A.T @ A) @ A.T @ n
+    print(f"\n3) Using Ac = n we get c = {c} with MKM.")
+
+    print(f"\n4) Condition number κ(AᵀA) = {np.linalg.cond(A.T @ A):.4f}")
 
     sigma_c_squared = np.linalg.inv(A.T @ A) * np.mean(sigma_n)**2
+    print("\n5) σ²_c:")
     print(sigma_c_squared)
+
     sigma_l = np.sqrt(sigma_c_squared[1, 1])
-    print(f"σ_λ = {sigma_l}")
+    print(f"\n6) σ_λ = {sigma_l}")
+
     plot(lambda x: c[0] + c[1]*x, 0, 3)
     plt.errorbar(t, n, yerr=sigma_n, fmt="o", color="tab:red", capsize=3, zorder=10)
     plt.ylim(top=5)
@@ -108,7 +105,7 @@ def uppgift2():
     plt.ylabel("n(t)")
     plt.title("Estimated plot of n(t) = log(f(t)) = log(A) - λt against time (t)")
     plt.show()
-    print("The estimation seems pretty good, "
+    print("\n7) The estimation seems pretty good, "
           "just one data point misses the line with its error bar.")
 
 

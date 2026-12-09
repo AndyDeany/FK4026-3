@@ -57,9 +57,9 @@ def uppgift1():
 
     def find_minima(a, b):
         print(f"\nSearching for a minima on the interval [{a}, {b}]...")
-        minima = golden_ratio_minimum_search(f, 0.8, 1.2, accuracy=1e-6)
+        minima = golden_ratio_minimum_search(f, a, b)
         print(f"  Found minima at x={minima:.6f}, f({minima:.6f})={f(minima):.6f}.")
-        sp_minima = minimize(f, 1.0).x[0]
+        sp_minima = minimize(f, 0.5*(a+b), bounds=[(a, b)]).x[0]
         print(f"  Scipy gives x={sp_minima:6f}, f({sp_minima:.6f})={f(sp_minima):.6f}.")
 
     find_minima(0.8, 1.2)

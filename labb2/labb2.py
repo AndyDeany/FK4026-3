@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import MultipleLocator
 from scipy.optimize import minimize
 
 
@@ -25,8 +26,8 @@ def golden_ratio_minimum_search(f, a: float, b: float, accuracy: float = 1e-6) -
             x2 = x4 - (x4-x1) / PHI
             f2 = f(x2)
         else:
-            x1,f1 = x2,f2
-            x2,f2 = x3,f3
+            x1, f1 = x2, f2
+            x2, f2 = x3, f3
             x3 = x1 + (x4-x1) / PHI
             f3 = f(x3)
 
@@ -49,18 +50,20 @@ def uppgift1():
     plot(f, 0.7, 2)
     plt.xlabel("x")
     plt.ylabel("f(x)")
+    plt.gca().xaxis.set_major_locator(MultipleLocator(0.1))
+    plt.grid(alpha=0.3)
     plt.title("Plot of f(x) = (sin(eˣ))² + x²")
     plt.show()
 
-    min1 = golden_ratio_minimum_search(f, 0.7, 1.5, accuracy=1e-6)
-    print(f"\nFirst minima at x={min1:.6f}, f({min1:.6f})={f(min1):.6f}")
-    sp_min1 = minimize(f, 1.0).x[0]
-    print(f"[Scipy gives x={sp_min1:6f}, f({sp_min1:.6f})={f(sp_min1):.6f}]")
+    def find_minima(a, b):
+        print(f"\nSearching for a minima on the interval [{a}, {b}]...")
+        minima = golden_ratio_minimum_search(f, 0.8, 1.2, accuracy=1e-6)
+        print(f"  Found minima at x={minima:.6f}, f({minima:.6f})={f(minima):.6f}.")
+        sp_minima = minimize(f, 1.0).x[0]
+        print(f"  Scipy gives x={sp_minima:6f}, f({sp_minima:.6f})={f(sp_minima):.6f}.")
 
-    min2 = golden_ratio_minimum_search(f, 1.5, 2.0, accuracy = 1e-6)
-    print(f"\nSecond minima at x={min2:.6f}, f({min2:.6f})={f(min2):.6f}")
-    sp_min2 = minimize(f, 1.7).x[0]
-    print(f"[Scipy gives x={sp_min2:6f}, f({sp_min2:6f})={f(sp_min2):.6f}]")
+    find_minima(0.8, 1.2)
+    find_minima(1.7, 1.9)
 
     print("\nMy function and scipy seem to agree!")
 

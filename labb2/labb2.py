@@ -42,7 +42,7 @@ def plot(f, a, b):
     """Plot the given function on the interval [a, b]."""
     x = np.linspace(a, b, 100)
     plt.plot(x, f(x))
-    plt.show()
+    plt.ylim(bottom=0)
 
 
 def uppgift1():
@@ -52,6 +52,10 @@ def uppgift1():
         return (np.sin(np.exp(x)))**2 + x**2
 
     plot(f, 0.7, 2)
+    plt.xlabel("x")
+    plt.ylabel("f(x)")
+    plt.title("Plot of f(x) = (sin(eˣ))² + x²")
+    plt.show()
 
     min1 = golden_ratio_minimum_search(f, 0.7, 1.5, accuracy=1e-6)
     print(f"\nFirst minima at x={min1:.6f}, f({min1:.6f})={f(min1):.6f}")
@@ -66,5 +70,50 @@ def uppgift1():
     print("My function and scipy seem to agree!")
 
 
+def uppgift2():
+    """Execute the code for uppgift 2."""
+    print("Uppgift 2:\n")
+    t = np.array([0.25, 0.75, 1.25, 1.75, 2.25, 2.75])
+    f = np.array([50, 33, 31, 14, 20, 13])
+    n = np.log(f)
+
+    # n(t) = log(f)
+    # => ∂n/∂f = 1/f
+    # => σ²_n = |∂n/∂f|² * σ²_f
+    # => σ_n = |∂n/∂f| * σ_f
+    # => σ_n = (1/f) * sqrt(f) = 1/sqrt(f)      (nb: f>=0 => |1/f| = 1/f)
+    sigma_n = 1 / np.sqrt(f)
+
+    for i in range(len(t)):
+        print(f"t = {t[i]} s, n = {n[i]:.4f}, σ_n = {sigma_n[i]:.4f}")
+
+    A = np.array([[1]*len(t), t], dtype=float).T
+    print("\nA: (row A_i = [1, t_i])")
+    print(A)
+    # Nu har vi att Ac = ns
+    c = np.linalg.inv(A.T @ A) @ A.T @ n
+    print(f"Using Ac = n we get c = {c} with MKM.")
+    l = -c[1]
+
+    print(f"Condition number κ(AᵀA) = {np.linalg.cond(A.T @ A):.4f}")
+
+    sigma_c_squared = np.linalg.inv(A.T @ A) * np.mean(sigma_n)**2
+    print(sigma_c_squared)
+    sigma_l = np.sqrt(sigma_c_squared[1, 1])
+    print(f"σ_λ = {sigma_l}")
+    plot(lambda x: c[0] + c[1]*x, 0, 3)
+    plt.errorbar(t, n, yerr=sigma_n, fmt="o", color="tab:red", capsize=3, zorder=10)
+    plt.ylim(top=5)
+    plt.xlabel("time (s)")
+    plt.ylabel("n(t)")
+    plt.title("Estimated plot of n(t) = log(f(t)) = log(A) - λt against time (t)")
+    plt.show()
+    print("The estimation seems pretty good, "
+          "just one data point misses the line with its error bar.")
+
+
 if __name__ == "__main__":
+    print("")
     uppgift1()
+    print("\n----------------------------------------\n")
+    uppgift2()

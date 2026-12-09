@@ -21,12 +21,12 @@ def golden_ratio_minimum_search(f, a: float, b: float, accuracy: float = 1e-6) -
 
     while x4 - x1 > accuracy:
         if f2 < f3:
-            x4, f4 = x3, f3
+            x4 = x3
             x3, f3 = x2, f2
             x2 = x4 - (x4-x1) / PHI
             f2 = f(x2)
         else:
-            x1, f1 = x2, f2
+            x1 = x2
             x2, f2 = x3, f3
             x3 = x1 + (x4-x1) / PHI
             f3 = f(x3)
@@ -55,17 +55,16 @@ def uppgift1():
     plt.title("Plot of f(x) = (sin(eˣ))² + x²")
     plt.show()
 
-    def find_minima(a, b):
-        print(f"\nSearching for a minima on the interval [{a}, {b}]...")
-        minima = golden_ratio_minimum_search(f, a, b)
-        print(f"  Found minima at x={minima:.6f}, f({minima:.6f})={f(minima):.6f}.")
-        sp_minima = minimize(f, 0.5*(a+b), bounds=[(a, b)]).x[0]
-        print(f"  Scipy gives x={sp_minima:6f}, f({sp_minima:.6f})={f(sp_minima):.6f}.")
+    def find_minimum(a, b):
+        print(f"\nSearching for a minimum on the interval [{a}, {b}]...")
+        minimum = golden_ratio_minimum_search(f, a, b)
+        print(f"  Found minimum at x={minimum:.6f}, f({minimum:.6f})={f(minimum):.6f}.")
+        sp_minimum = minimize(f, 0.5*(a+b), bounds=[(a, b)]).x[0]
+        print(f"  Scipy gives x={sp_minimum:.6f}, f({sp_minimum:.6f})={f(sp_minimum):.6f}.")
+        print(f"  My function and scipy agree: {np.isclose(minimum, sp_minimum, atol=1e-4)}.")
 
-    find_minima(0.8, 1.2)
-    find_minima(1.7, 1.9)
-
-    print("\nMy function and scipy seem to agree!")
+    find_minimum(0.8, 1.2)
+    find_minimum(1.7, 1.9)
 
 
 def uppgift2():

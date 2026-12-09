@@ -34,10 +34,10 @@ def golden_ratio_minimum_search(f, a: float, b: float, accuracy: float = 1e-6) -
     return 0.5*(x1+x4)
 
 
-def plot(f, a, b):
+def plot(f, a, b, **kwargs):
     """Plot the given function on the interval [a, b]."""
     x = np.linspace(a, b, 100)
-    plt.plot(x, f(x))
+    plt.plot(x, f(x), **kwargs)
     plt.ylim(bottom=0)
 
 
@@ -85,28 +85,31 @@ def uppgift2():
     for i in range(len(t)):
         print(f"t = {t[i]} s, n = {n[i]:.4f}, σ_n = {sigma_n[i]:.4f}")
 
-    A = np.array([[1]*len(t), t], dtype=float).T
-    print("\n2) A: (row A_i = [1, t_i])")
-    print(A)
+    M = np.array([[1]*len(t), t], dtype=float).T
+    print("\n2) M: (row M_i = [1, t_i])")
+    print(M)
 
-    c = np.linalg.inv(A.T @ A) @ A.T @ n
-    print(f"\n3) Using Ac = n we get c = {c} with MKM.")
+    c = np.linalg.inv(M.T @ M) @ M.T @ n
+    print(f"\n3) Using Mc = n we get c = {c} with MKM.")
+    print(f"This gives A = exp(c_0) = {np.exp(c[0]):.4f}, λ = -c_1 = {-c[1]:.4f} s⁻¹.")
 
-    print(f"\n4) Condition number κ(AᵀA) = {np.linalg.cond(A.T @ A):.4f}")
+    print(f"\n4) Condition number κ(MᵀM) = {np.linalg.cond(M.T @ M):.4f}.")
 
-    sigma_c_squared = np.linalg.inv(A.T @ A) * np.mean(sigma_n)**2
+    sigma_c_squared = np.linalg.inv(M.T @ M) * np.mean(sigma_n)**2
     print("\n5) σ²_c:")
     print(sigma_c_squared)
 
     sigma_l = np.sqrt(sigma_c_squared[1, 1])
-    print(f"\n6) σ_λ = {sigma_l}")
+    print(f"\n6) σ_λ = {sigma_l:.4f} s⁻¹.")
 
-    plot(lambda x: c[0] + c[1]*x, 0, 3)
+    sign = "+" if c[1] >= 0 else "-"
+    plot(lambda x: c[0] + c[1]*x, 0, 3, label=f"n(t) = {c[0]:.4f} {sign} {abs(c[1]):.4f}t")
     plt.errorbar(t, n, yerr=sigma_n, fmt="o", color="tab:red", capsize=3, zorder=10)
     plt.ylim(top=5)
-    plt.xlabel("time (s)")
+    plt.xlabel("time t (s)")
     plt.ylabel("n(t)")
     plt.title("Estimated plot of n(t) = log(f(t)) = log(A) - λt against time (t)")
+    plt.legend()
     plt.show()
     print("\n7) The estimation seems pretty good, "
           "just one data point misses the line with its error bar.")

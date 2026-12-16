@@ -8,6 +8,7 @@ plt.style.use("dark_background")
 
 G = 6.6738e-11  # m³·kg⁻¹·s⁻² (gravitational constant)
 M = 1.9891e30   # kg (mass of the Sun)
+m = 5.9722e24   # kg (mass of the Earth)
 
 
 def uppgift1():
@@ -24,7 +25,22 @@ def uppgift1():
     t, v, r = verlet(a, 0, [0, v_perihelion], [r_perihelion, 0], h, hours)
 
     plt.plot(r[:, 0], r[:, 1])
+    plt.gca().set_aspect("equal")
     plt.show()
+
+
+    gpe = -G*M*m/(np.linalg.norm(r))
+    ke = 0.5 * m * np.linalg.norm(v)**2
+    e = gpe + ke
+
+    plt.plot(t, gpe)
+    plt.plot(t, ke)
+    plt.plot(t, e)
+    plt.show()
+
+
+
+
 
 
 def verlet(a, t0: float, v0: npt.ArrayLike, r0: npt.ArrayLike, h: float, steps: int):

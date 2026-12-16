@@ -1,9 +1,30 @@
 import numpy as np
 import numpy.typing as npt
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator
 
 
-plt.style.use("dark_background")
+plt.style.use({
+    "figure.facecolor": "#1A1A1A",
+    "figure.edgecolor": "#1A1A1A",
+    "axes.facecolor": "#1A1A1A",
+    "axes.edgecolor": "#9A9A9A",
+    "axes.labelcolor": "#E6E6E6",
+    "text.color": "#E6E6E6",
+    "xtick.color": "#9A9A9A",
+    "ytick.color": "#9A9A9A",
+    "xtick.labelcolor": "#E6E6E6",
+    "ytick.labelcolor": "#E6E6E6",
+    "grid.color": "#3A3A3A",
+    "lines.color": "#E6E6E6",
+    "patch.edgecolor": "#E6E6E6",
+    "legend.facecolor": "#242424",
+    "legend.edgecolor": "#5A5A5A",
+    "savefig.facecolor": "#1A1A1A",
+    "axes.prop_cycle": plt.cycler(color=[
+        "deepskyblue", "tab:orange", "tab:green", "tab:purple", "goldenrod",
+    ]),
+})
 
 
 G = 6.6738e-11      # m³·kg⁻¹·s⁻² (gravitational constant)
@@ -41,8 +62,11 @@ def uppgift1():
 def plot_8_12_a(r):
     """Plot the graph for exercise 8.12 a)."""
     plt.plot(r[:, 0]/AU, r[:, 1]/AU, color="tab:purple", label="Earth's orbit")
-    plt.scatter(0, 0, marker="$☼$", color="yellow", s=400, label="The Sun")
+    plt.scatter(0, 0, marker="$☼$", color="yellow", s=400, label="The Sun", zorder=10)
     plt.gca().set_aspect("equal")
+    plt.gca().xaxis.set_major_locator(MultipleLocator(0.5))
+    plt.gca().yaxis.set_major_locator(MultipleLocator(0.5))
+    plt.grid()
     plt.xlabel("(AU)")
     plt.ylabel("(AU)")
     plt.title("Earth's orbit around the Sun")
@@ -52,7 +76,7 @@ def plot_8_12_a(r):
 
 def plot_8_12_b(t_years, gpe, ke, e):
     """Plot the graph for exercise 8.12 b)."""
-    plt.plot(t_years, gpe, label="GPE", color="tab:blue")
+    plt.plot(t_years, gpe, label="GPE", color="deepskyblue")
     plt.plot(t_years, ke, label="KE", color="tab:orange")
     plt.plot(t_years, e, label="Total Energy", color="tab:green")
     plt.xlabel("Time (years)")

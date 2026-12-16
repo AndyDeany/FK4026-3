@@ -53,7 +53,7 @@ def plot_8_12_a(r):
 def plot_8_12_b(t_years, gpe, ke, e):
     """Plot the graph for exercise 8.12 b)."""
     plt.plot(t_years, gpe, label="GPE", color="tab:blue")
-    plt.plot(t_years, ke, label="KE", color="tab:red")
+    plt.plot(t_years, ke, label="KE", color="tab:orange")
     plt.plot(t_years, e, label="Total Energy", color="tab:green")
     plt.xlabel("Time (years)")
     plt.ylabel("Energy (J)")

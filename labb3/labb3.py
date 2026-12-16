@@ -64,8 +64,8 @@ def verlet(a, t0: float, v0: npt.ArrayLike, r0: npt.ArrayLike, h: float, steps: 
     for i in range(steps):
         r[i+1] = r[i] + h*v_half
         a_next = a(r[i+1], t[i+1])
-        v_half += h*a_next      # v_half ≡ v[i+0.5]
         v[i+1] = v_half + (h/2) * a_next
+        v_half += h*a_next      # v_half ≡ v[i+0.5]
 
     return t, v, r
 

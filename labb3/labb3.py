@@ -10,13 +10,17 @@ G = 6.6738e-11  # m³·kg⁻¹·s⁻² (gravitational constant)
 M = 1.9891e30   # kg (mass of the Sun)
 m = 5.9722e24   # kg (mass of the Earth)
 
+SECONDS_IN_YEAR = 365.25 * 24 * 3600
+
 
 def uppgift1():
+    # Exercise 8.2
+    # a)
     r_perihelion = 1.4710e11    # m (Earth's distance at perihelion)
     v_perihelion = 3.0287e4     # m·s⁻¹ (Earth's linear velocity at perihelion)
     h = 3600                    # s (step size)
     years = 5
-    hours = years * 365 * 24
+    hours = int(years * SECONDS_IN_YEAR / h)
 
     def a(r, _):
         """Return the acceleration of the Earth at a given distance `r` from the Sun."""
@@ -24,23 +28,30 @@ def uppgift1():
 
     t, v, r = verlet(a, 0, [0, v_perihelion], [r_perihelion, 0], h, hours)
 
-    plt.plot(r[:, 0], r[:, 1])
+    plt.plot(r[:, 0], r[:, 1], color="tab:purple")
     plt.gca().set_aspect("equal")
     plt.show()
 
-
-    gpe = -G*M*m/(np.linalg.norm(r))
-    ke = 0.5 * m * np.linalg.norm(v)**2
+    # b)
+    gpe = -G*M*m/(np.linalg.norm(r, axis=1))
+    ke = 0.5 * m * np.linalg.norm(v, axis=1)**2
     e = gpe + ke
-
-    plt.plot(t, gpe)
-    plt.plot(t, ke)
-    plt.plot(t, e)
+    t_years = t / SECONDS_IN_YEAR
+    plt.plot(t_years, gpe, label="GPE", color="tab:blue")
+    plt.plot(t_years, ke, label="KE", color="tab:red")
+    plt.plot(t_years, e, label="Total Energy", color="tab:green")
+    plt.xlabel("Time (years)")
+    plt.ylabel("Energy (J)")
+    plt.title("Energy over time for Verlet-estimated Earth orbit")
+    plt.legend()
     plt.show()
 
-
-
-
+    # c)
+    plt.plot(t_years, e, label="Total Energy", color="tab:green")
+    plt.xlabel("Time (years)")
+    plt.ylabel("Energy (J)")
+    plt.title("Total energy over time for Verlet-estimated Earth orbit")
+    plt.show()
 
 
 def verlet(a, t0: float, v0: npt.ArrayLike, r0: npt.ArrayLike, h: float, steps: int):

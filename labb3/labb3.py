@@ -14,11 +14,10 @@ SECONDS_IN_YEAR = 365.25 * 24 * 3600
 
 
 def uppgift1():
-    # Exercise 8.2
-    # a)
+    """Code for uppgift 1, which is exercise 8.2 from the coursebook."""
     r_perihelion = 1.4710e11    # m (Earth's distance at perihelion)
     v_perihelion = 3.0287e4     # m·s⁻¹ (Earth's linear velocity at perihelion)
-    h = 3600                    # s (step size)
+    h = 3600                    # s (step size - 1 hour)
     years = 5
     hours = int(years * SECONDS_IN_YEAR / h)
 
@@ -28,15 +27,30 @@ def uppgift1():
 
     t, v, r = verlet(a, 0, [0, v_perihelion], [r_perihelion, 0], h, hours)
 
-    plt.plot(r[:, 0], r[:, 1], color="tab:purple")
-    plt.gca().set_aspect("equal")
-    plt.show()
+    plot_8_2_a(r)
 
-    # b)
     gpe = -G*M*m/(np.linalg.norm(r, axis=1))
     ke = 0.5 * m * np.linalg.norm(v, axis=1)**2
     e = gpe + ke
     t_years = t / SECONDS_IN_YEAR
+    plot_8_2_b(t_years, gpe, ke, e)
+    plot_8_2_c(t_years, e)
+
+
+def plot_8_2_a(r):
+    """Plot the graph for exercise 8.2 a)."""
+    plt.plot(r[:, 0], r[:, 1], color="tab:purple", label="Earth's orbit")
+    plt.scatter(0, 0, marker="$☼$", color="yellow", s=400, label="The Sun")
+    plt.gca().set_aspect("equal")
+    plt.xlabel("(m)")
+    plt.ylabel("(m)")
+    plt.title("Earth's orbit around the Sun")
+    plt.legend(loc="center", bbox_to_anchor=(0.5, 0.7), markerscale=0.8)
+    plt.show()
+
+
+def plot_8_2_b(t_years, gpe, ke, e):
+    """Plot the graph for exercise 8.2 b)."""
     plt.plot(t_years, gpe, label="GPE", color="tab:blue")
     plt.plot(t_years, ke, label="KE", color="tab:red")
     plt.plot(t_years, e, label="Total Energy", color="tab:green")
@@ -46,7 +60,9 @@ def uppgift1():
     plt.legend()
     plt.show()
 
-    # c)
+
+def plot_8_2_c(t_years, e):
+    """Plot the graph for exercise 8.2 c)."""
     plt.plot(t_years, e, label="Total Energy", color="tab:green")
     plt.xlabel("Time (years)")
     plt.ylabel("Energy (J)")

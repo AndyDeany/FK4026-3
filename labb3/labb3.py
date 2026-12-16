@@ -46,27 +46,26 @@ def uppgift1():
 def verlet(a, t0: float, v0: npt.ArrayLike, r0: npt.ArrayLike, h: float, steps: int):
     """Execute the Verlet method for solving a second order differential equation.
 
-    The equation should be of the form d²r/dt² = a(r), where r is a 2-vector.
-    The parameters t0, v0, r0 should be the initial values (v = dr/dt).
-    The parameter h is the step size, and `steps` is the numbers of steps.
+    The equation should be of the form d²r/dt² = a(r).
+    The parameters t0, v0, r0 give the initial values (v = dr/dt), and must have the same shape.
+    The parameter `h` is the step size, and `steps` is the numbers of steps.
 
     Returns arrays of t, v, r.
     """
     t = t0 + np.arange(0, steps + 1) * h
-    shape = (steps + 1, 2)
+    shape = (steps + 1, np.asarray(r0, dtype=float).size)
     v = np.empty(shape)
-    v_half = np.empty(shape)
     r = np.empty(shape)
 
     v[0] = v0
     r[0] = r0
-    v_half[0] = v[0] + (h/2)*a(r[0], t[0])      # v_half[n] ≡ v_{n+0.5}
+    v_half = v[0] + (h/2) * a(r[0], t[0])
 
     for i in range(steps):
-        r[i+1] = r[i] + h*v_half[i]
+        r[i+1] = r[i] + h*v_half
         a_next = a(r[i+1], t[i+1])
-        v_half[i+1] = v_half[i] + h*a_next
-        v[i+1] = v_half[i] + (h/2) * a_next
+        v_half += h*a_next      # v_half ≡ v[i+0.5]
+        v[i+1] = v_half + (h/2) * a_next
 
     return t, v, r
 

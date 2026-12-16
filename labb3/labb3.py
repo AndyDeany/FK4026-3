@@ -14,31 +14,31 @@ SECONDS_IN_YEAR = 365.25 * 24 * 3600
 
 
 def uppgift1():
-    """Code for uppgift 1, which is exercise 8.2 from the coursebook."""
+    """Code for uppgift 1, which is exercise 8.12 from the coursebook."""
     r_perihelion = 1.4710e11    # m (Earth's distance at perihelion)
     v_perihelion = 3.0287e4     # m·s⁻¹ (Earth's linear velocity at perihelion)
     h = 3600                    # s (step size - 1 hour)
     years = 5
-    hours = int(years * SECONDS_IN_YEAR / h)
+    steps = int(years * SECONDS_IN_YEAR / h)
 
     def a(r, _):
-        """Return the acceleration of the Earth at a given distance `r` from the Sun."""
+        """Return the acceleration of the Earth at position `r` relative to the Sun."""
         return -G*M*r/(np.linalg.norm(r)**3)
 
-    t, v, r = verlet(a, 0, [0, v_perihelion], [r_perihelion, 0], h, hours)
+    t, v, r = verlet(a, 0, [0, v_perihelion], [r_perihelion, 0], h, steps)
 
-    plot_8_2_a(r)
+    plot_8_12_a(r)
 
     gpe = -G*M*m/(np.linalg.norm(r, axis=1))
     ke = 0.5 * m * np.linalg.norm(v, axis=1)**2
     e = gpe + ke
     t_years = t / SECONDS_IN_YEAR
-    plot_8_2_b(t_years, gpe, ke, e)
-    plot_8_2_c(t_years, e)
+    plot_8_12_b(t_years, gpe, ke, e)
+    plot_8_12_c(t_years, e)
 
 
-def plot_8_2_a(r):
-    """Plot the graph for exercise 8.2 a)."""
+def plot_8_12_a(r):
+    """Plot the graph for exercise 8.12 a)."""
     plt.plot(r[:, 0], r[:, 1], color="tab:purple", label="Earth's orbit")
     plt.scatter(0, 0, marker="$☼$", color="yellow", s=400, label="The Sun")
     plt.gca().set_aspect("equal")
@@ -49,8 +49,8 @@ def plot_8_2_a(r):
     plt.show()
 
 
-def plot_8_2_b(t_years, gpe, ke, e):
-    """Plot the graph for exercise 8.2 b)."""
+def plot_8_12_b(t_years, gpe, ke, e):
+    """Plot the graph for exercise 8.12 b)."""
     plt.plot(t_years, gpe, label="GPE", color="tab:blue")
     plt.plot(t_years, ke, label="KE", color="tab:red")
     plt.plot(t_years, e, label="Total Energy", color="tab:green")
@@ -61,9 +61,9 @@ def plot_8_2_b(t_years, gpe, ke, e):
     plt.show()
 
 
-def plot_8_2_c(t_years, e):
-    """Plot the graph for exercise 8.2 c)."""
-    plt.plot(t_years, e, label="Total Energy", color="tab:green")
+def plot_8_12_c(t_years, e):
+    """Plot the graph for exercise 8.12 c), as the relative change in total energy."""
+    plt.plot(t_years, e, color="tab:green")
     plt.xlabel("Time (years)")
     plt.ylabel("Energy (J)")
     plt.title("Total energy over time for Verlet-estimated Earth orbit")
@@ -73,9 +73,9 @@ def plot_8_2_c(t_years, e):
 def verlet(a, t0: float, v0: npt.ArrayLike, r0: npt.ArrayLike, h: float, steps: int):
     """Execute the Verlet method for solving a second order differential equation.
 
-    The equation should be of the form d²r/dt² = a(r).
-    The parameters t0, v0, r0 give the initial values (v = dr/dt), and must have the same shape.
-    The parameter `h` is the step size, and `steps` is the numbers of steps.
+    The equation should be of the form d²r/dt² = a(r, t).
+    The parameters t0, v0, r0 give the initial values (v = dr/dt). v0, r0 must have the same shape.
+    The parameter `h` is the step size, and `steps` is the number of steps.
 
     Returns arrays of t, v, r.
     """
@@ -83,16 +83,15 @@ def verlet(a, t0: float, v0: npt.ArrayLike, r0: npt.ArrayLike, h: float, steps: 
     shape = (steps + 1, np.asarray(r0, dtype=float).size)
     v = np.empty(shape)
     r = np.empty(shape)
-
     v[0] = v0
     r[0] = r0
-    v_half = v[0] + (h/2) * a(r[0], t[0])
 
+    v_half = v[0] + (h/2) * a(r[0], t[0])   # v_half ≡ v[i+0.5]
     for i in range(steps):
         r[i+1] = r[i] + h*v_half
         a_next = a(r[i+1], t[i+1])
         v[i+1] = v_half + (h/2) * a_next
-        v_half += h*a_next      # v_half ≡ v[i+0.5]
+        v_half += h*a_next
 
     return t, v, r
 

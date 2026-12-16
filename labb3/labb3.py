@@ -6,9 +6,10 @@ import matplotlib.pyplot as plt
 plt.style.use("dark_background")
 
 
-G = 6.6738e-11  # m³·kg⁻¹·s⁻² (gravitational constant)
-M = 1.9891e30   # kg (mass of the Sun)
-m = 5.9722e24   # kg (mass of the Earth)
+G = 6.6738e-11      # m³·kg⁻¹·s⁻² (gravitational constant)
+M = 1.9891e30       # kg (mass of the Sun)
+m = 5.9722e24       # kg (mass of the Earth)
+AU = 149597870700   # m (1 astronomical unit)
 
 SECONDS_IN_YEAR = 365.25 * 24 * 3600
 
@@ -39,11 +40,11 @@ def uppgift1():
 
 def plot_8_12_a(r):
     """Plot the graph for exercise 8.12 a)."""
-    plt.plot(r[:, 0], r[:, 1], color="tab:purple", label="Earth's orbit")
+    plt.plot(r[:, 0]/AU, r[:, 1]/AU, color="tab:purple", label="Earth's orbit")
     plt.scatter(0, 0, marker="$☼$", color="yellow", s=400, label="The Sun")
     plt.gca().set_aspect("equal")
-    plt.xlabel("(m)")
-    plt.ylabel("(m)")
+    plt.xlabel("(AU)")
+    plt.ylabel("(AU)")
     plt.title("Earth's orbit around the Sun")
     plt.legend(loc="center", bbox_to_anchor=(0.5, 0.7), markerscale=0.8)
     plt.show()

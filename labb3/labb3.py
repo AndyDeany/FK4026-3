@@ -25,6 +25,7 @@ plt.style.use({
         "deepskyblue", "tab:orange", "tab:green", "tab:purple", "goldenrod",
     ]),
 })
+plt.rcParams["figure.dpi"] = 200
 
 
 G = 6.6738e-11      # m³·kg⁻¹·s⁻² (gravitational constant)
